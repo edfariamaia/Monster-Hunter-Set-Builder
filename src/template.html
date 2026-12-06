@@ -609,7 +609,7 @@ aside.drawer.wide{width:min(1120px,100%)}
 .mwcell{display:inline-flex;align-items:center;gap:4px;font-size:.9rem;white-space:nowrap}
 .mstars{color:var(--accent);letter-spacing:-1px;font-size:.9rem}.mstars .off{color:var(--line)}
 .mimm{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.mhaz{display:flex;flex-wrap:wrap;gap:6px}
+.mhaz{display:flex;flex-wrap:wrap;gap:6px}.droptip{display:block;font-size:.85em;font-style:italic;margin-top:1px}.mail{display:grid;gap:4px}
 .msec{margin-top:6px;padding-top:12px;border-top:2px solid var(--line)}
 .hzbr{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:700;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--ink);white-space:nowrap;vertical-align:1px}
 button.arcard{text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:6px;align-content:start}
@@ -1974,7 +1974,7 @@ function itemView(v){
   parts.push('<h2 class="howto">How to get</h2>');
   const src=[];
   const howH=(t,n)=>`<h4 class="howh">${t} <span class="arr">›</span>${n?`<span class="cnt">${n}</span>`:''}</h4>`;
-  if(o.c){const by={};o.c.forEach(([m,url,rk,part,p])=>{(by[m]=by[m]||{url,rows:[]}).rows.push(`<div class="line"><span><span class="rk">${esc(RANK[rk]||rk)}</span> ${esc(part)}</span><span class="pct"${p==='?'?' title="The source does not give this chance"':''}>${p==='?'?'chance unknown':p+'%'}</span></div>`);});
+  if(o.c){const by={};o.c.forEach(([m,url,rk,part,p])=>{(by[m]=by[m]||{url,rows:[]}).rows.push(`<div class="line"><span><span class="rk">${esc(RANK[rk]||rk)}</span> ${esc(dropName(part))}</span><span class="pct"${p==='?'?' title="The source does not give this chance"':''}>${p==='?'?'chance unknown':p+'%'}</span></div>`);});
     const ms=Object.entries(by);
     src.push(`<div class="src how">${howH('Hunt',ms.length+' monster'+(ms.length>1?'s':''))}`+ms.map(([m,x])=>{const mi=mByName.get(m),mo=MONSTERS[mi];
       return linesGroup(mo?`<button type="button" class="ilink" data-act="open-m" data-i="${mi}">${mo.ic?`<img class="howmi" src="${mo.ic}" alt="">`:''}${esc(m)}</button>`:`<a href="${BASE}${esc(x.url)}" target="_blank" rel="noopener">${esc(m)} ↗</a>`,x.rows,ms.length<=6);}).join('')+'</div>');}
@@ -2465,6 +2465,9 @@ function questView(v){const q=QUESTS[v.i],P=[];const L=q.mon||[];const mult=L.so
   if(cond.length)P.push(`<details class="grp qcond"><summary>Other reward tables<span class="cnt">${cond.length}</span></summary><div class="stack" style="padding:8px">${cond.map(t=>qRewardBox(esc(t[2]),t[3],'')).join('')}<p class="small muted" style="margin:0">The game data doesn't say when these tables are used; the labels are best guesses from the data (MHFU Blacksmith's notes).</p></div></details>`);
   return P.join('');}
 const skillName=(tree,pts,fb)=>((skills[tree]||[]).find(a=>a[0]===pts)||[0,fb])[1];
+/* the skill that stops an ailment, in this game's skill names (Ailments of a monster come from Fandom; see monster_ailments.py) */
+function ailGuard(a){const trees={Poison:['Poison'],Paralysis:['Paralysis'],Sleep:['Sleep'],Stun:['Stun','Faint'],Snowman:['Snow Res','Mud/Snow'],Muddy:['Mud/Snow']}[a]||[];
+  for(const t of trees){const L=skills[t];if(!L)continue;const neg=L.find(x=>/Negat|Snow Res/i.test(x[1]))||L.filter(x=>x[0]>0).sort((p,q)=>q[0]-p[0])[0];if(neg)return neg[1];}return '';}
 function hazards(m){const out=[];
   if(m.roar)out.push(m.roar==='large'?['Loud roar',`stopped by ${skillName('HearProtct',15,'High Grade Earplug')}`]:['Roar',`stopped by ${skillName('HearProtct',10,'Earplug')}`]);
   if(m.wind)out.push([{weak:'Wind pressure',strong:'Strong wind pressure',dragon:'Dragon wind pressure'}[m.wind]||'Wind pressure',`stopped by ${({weak:skillName('WindPress',10,'Low Wind Res'),strong:skillName('WindPress',15,'High Wind Res'),dragon:skillName('WindPress',20,'Dragon Wind Breaker')})[m.wind]}`]);
@@ -2486,6 +2489,7 @@ function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];const HZ=m.hzs?(m.
       ${m.loc?`<div class="small muted">Found in: ${esc(m.loc)}</div>`:''}
       ${crowns}
       <div class="mweakbox">${wrow('Weapon',W.wp,!!ICONS.Cut)}${wrow('Element',W.el,true)}${W.st.length?wrow('Status',W.st,true):''}</div>${m.hzs?'<div class="small muted">Weak points use the first hitzone state ('+esc(m.hzs[0][0])+').</div>':''}
+      ${m.ail&&m.ail.length?`<div class="mail"><span class="small muted">Can give you</span><div class="mhaz">${m.ail.map(([a,n])=>{const k=ailGuard(a);return `<span class="chip">${gi(a)}<b>${esc(a)}</b>${n?` <span class="muted">${esc(n)}</span>`:''}${k?` <span class="muted">· stopped by ${esc(k)}</span>`:''}</span>`;}).join('')}</div></div>`:''}
       ${hazards(m).length?`<div class="mhaz">${hazards(m).map(([a,b])=>`<span class="chip"><b>${esc(a)}</b> <span class="muted">${esc(b)}</span></span>`).join('')}</div>`:''}
     </div></div>`);
   P.push('<h2 class="msec">Detailed stats</h2>');
@@ -2524,7 +2528,7 @@ function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];const HZ=m.hzs?(m.
   if(m.dr){const rks=Object.keys(m.dr);if(!rks.includes(v.rk))v.rk=rks[0];
     const rl=k=>k==='1-2★'?'1–2★ quests':(RANK[k]||k);
     P.push(`<div class="box"><div class="row"><h3>Materials</h3><span class="spacer"></span><div class="seg" role="group" aria-label="Rank">${rks.map(k=>`<button type="button" data-act="mrank" data-v="${esc(k)}" aria-pressed="${k===v.rk}">${esc(rl(k))}</button>`).join('')}</div></div>
-      ${dropOrder(m.dr[v.rk]).map(([src,lst])=>`<div class="mdrop"><div class="small muted">${/^capture/i.test(src)?itemIcon(SHOCK_TRAP,'cap'):''}${esc(src)}</div><div class="chips">${lst.map(([it,p,a])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''} <span class="pct">${p}%</span></button>`:'').join('')}</div></div>`).join('')}</div>`);}
+      ${dropOrder(m.dr[v.rk]).map(([src,lst])=>`<div class="mdrop"><div class="small muted">${/^capture/i.test(src)?itemIcon(SHOCK_TRAP,'cap'):''}${esc(dropName(src))}${dropTip(src)?`<span class="droptip">${esc(dropTip(src))}</span>`:''}</div><div class="chips">${lst.map(([it,p,a])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''} <span class="pct">${p}%</span></button>`:'').join('')}</div></div>`).join('')}</div>`);}
   /* Moga Woods (MH3U) */
   if(m.moga&&m.moga.length){const tl={Both:'Any time',Day:'Day',Night:'Night'};const by={};m.moga.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));
     P.push(`<div class="box"><h3>Moga Woods</h3><div class="small muted">Rewards for hunting this monster in Moga Woods: chance when you slay it and when you capture it.</div>${Object.keys(by).map(t=>`<div class="mdrop"><div class="small muted">${esc(tl[t]||t)}</div><div class="chips">${by[t].map(([,cs,it,k,c,g])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${cs?` <span class="q">${'★'.repeat(cs)}</span>`:''} <span class="pct">${g?'giant one only · ':''}${k?'slay '+k+'%':''}${k&&c?' · ':''}${c?'capture '+c+'%':''}</span></button>`:'').join('')}</div></div>`).join('')}</div>`);}
@@ -2542,6 +2546,16 @@ function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];const HZ=m.hzs?(m.
 }
 /* monster materials: capture rewards go right after the carves */
 const SHOCK_TRAP=items.findIndex(x=>x&&x.n==='Shock Trap');
+/* MH3U rewards that are neither a carve nor a plain break: a clearer name and how to get them (MH3G@Wiki monster pages) */
+const DROP_HOW={Tentacle:['Whisker carve (while it hides)','Carve the whiskers that stick out of the mud while Gobul hides; it works even after it has spotted you. Not a cut or a break.'],
+  Scalp:['Break Head (impact)','Hit the head with impact damage until the head shell breaks; one reward.'],
+  Horn:['Break Horn','After it moves to area 3, take off 10% of its health and make it flinch once with a hit to the head; two rewards.'],
+  Mouth:['Carve inside the mouth','Carve inside its mouth when it is knocked down in the final area; two carves.'],
+  'Mining Back':['Mine its back (pickaxe)','While sailing, mine the spots on its back with a pickaxe: four spots in random places.'],
+  'Mining Tail':['Mine the tail (pickaxe)','After the first break of the tail shell, mine the tail with a pickaxe when it is stuck in the ground after its big jump; once.'],
+  'Mining Body':['Mine its body (pickaxe)','Use a pickaxe on its body when it is tripped; again every time it falls.'],
+  'Bug-Catching Back':['Bug net on its back','Use a bug net on its back when it is tripped; again every time it falls.']};
+const dropName=src=>(DROP_HOW[src]||[src])[0],dropTip=src=>(DROP_HOW[src]||[])[1]||'';
 function dropOrder(L){const cap=L.filter(([s])=>/^capture/i.test(s));if(!cap.length)return L;const rest=L.filter(([s])=>!/^capture/i.test(s));
   let k=-1;rest.forEach(([s],x)=>{if(/carve/i.test(s))k=x;});if(k<0)return L;return [...rest.slice(0,k+1),...cap,...rest.slice(k+1)];}
 /* a monster render that fails to load is swapped for the game icon */

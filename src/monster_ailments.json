@@ -1,0 +1,549 @@
+{
+"$comment": "Ailments line of each monster's infobox on the Monster Hunter Wiki at Fandom (https://monsterhunter.fandom.com, CC BY-SA), read by monster_ailments.py: {monster: [page title, raw text]}.",
+"monsters": {
+"Abyssal Lagiacrus": [
+"Abyssal Lagiacrus",
+"{{Ailment|Thunderblight}}<br>{{Ailment|Waterblight}}"
+],
+"Agnaktor": [
+"Agnaktor",
+"{{Ailment|Fireblight}}"
+],
+"Akantor": [
+"Akantor",
+"{{Status|Defense Down}}<br />{{Status|Fireblight}} {{GameLink|Gen3+}}<br />{{Status|Dragonblight}} {{GameLink|Gen4}}"
+],
+"Alatreon": [
+"Alatreon",
+"{{Status|Dragonblight}}<br/>{{Status|Fireblight}}<br/>{{Status|Iceblight}}<br />{{Status|Thunderblight}}<br/>{{Status|Waterblight}} {{Small|(MHWI)}}<br/>{{Status|Snowman}} {{Small|(3rd-4th Gen)}}"
+],
+"Altaroth": [
+"Altaroth",
+"{{Status|Defense Down}}<br />{{Status|Paralysis}}"
+],
+"Anteka": [
+"Anteka",
+"None"
+],
+"Apceros": [
+"Apceros",
+"None"
+],
+"Aptonoth": [
+"Aptonoth",
+"None"
+],
+"Arzuros": [
+"Arzuros",
+"None"
+],
+"Ash Lao-Shan Lung": [
+"Ashen Lao-Shan Lung",
+"None"
+],
+"Azure Rathalos": [
+"Azure Rathalos",
+"{{Ailment|Fireblight}} (3rd Gen onwards)<br />{{Ailment|Stun}}<br />{{Ailment|Poison}}"
+],
+"Baggi": [
+"Baggi",
+"{{Ailment|Sleep}}"
+],
+"Baleful Gigginox": [
+"Baleful Gigginox",
+"{{Ailment|Paralysis}}<br>{{Ailment|Thunderblight}}"
+],
+"Barioth": [
+"Barioth",
+"{{Status|Iceblight}}<br>{{Status|Snowman}}"
+],
+"Barroth": [
+"Barroth",
+"{{Ailment|Muddy}}<br>{{Ailment|Waterblight}}"
+],
+"Basarios": [
+"Basarios",
+"{{Status|Fireblight}} {{GameLink|Gen4+}}<br>{{Status|Poison}}<br>{{Status|Noxious Poison}}<br>{{Status|Sleep}}"
+],
+"Black Diablos": [
+"Black Diablos",
+"{{Status|Stun}} {{GameLink|MHW}}"
+],
+"Black Gravios": [
+"Black Gravios",
+"{{Status|Fireblight}} (4th Gen)<br />{{Status|Sleep}}<br />{{Status|Poison}} (Frontier Gen)"
+],
+"Blango": [
+"Blango",
+"{{Ailment|Iceblight}} (MHGen)<br />{{Ailment|Snowman}}<br>Frostblight (6th Gen)"
+],
+"Blangonga": [
+"Blangonga",
+"{{Ailment|Iceblight}} (MHGen)<br />{{Ailment|Snowman}}<br/>Frostblight (6th Gen)"
+],
+"Blue Yian Kut-Ku": [
+"Blue Yian Kut-Ku",
+"{{Ailment|Fireblight}} (4th Gen)"
+],
+"Bnahabra": [
+"Bnahabra",
+"{{Ailment|Paralysis}}<br />{{Ailment|Defense Down}}"
+],
+"Brachydios": [
+"Brachydios",
+"{{Status|Slimeblight}} {{GameLink|Gen3}}<br>{{Status|Blastblight}} {{GameLink|Gen4}}<br>{{Status|Blastscourge}} {{GameLink|MHWI}}<br>{{Status|Fireblight}} {{GameLink|MHXR}}"
+],
+"Bulldrome": [
+"Bulldrome",
+"None"
+],
+"Bullfango": [
+"Bullfango",
+"None"
+],
+"Ceadeus": [
+"Ceadeus",
+"{{Ailment|Waterblight}}<br>{{Ailment|Dragonblight}} (MH3 Only)"
+],
+"Ceanataur": [
+"Ceanataur",
+"{{Ailment|Poison}}"
+],
+"Cephadrome": [
+"Cephadrome",
+"{{Status|Paralysis}}<br />{{Status|Waterblight}}"
+],
+"Cephalos": [
+"Cephalos",
+"{{Ailment|Paralysis}}<br>{{Ailment|Waterblight}}"
+],
+"Chameleos": [
+"Chameleos",
+"{{Ailment|Poison}}<br>{{Ailment|Fatigue}} (2nd Gen, MHFZ, MHO)<br>{{Ailment|Defense Down}} (2nd Gen, MHFZ, MHO)<br>[[File:Status_Effect-Vocal_Cord_Paralysis-Frontier.png|18px]] [[Status Effects|Vocal Cord Paralysis]] (MH2, MHF)<br>{{Ailment|Sleep}} (MHXR)<br>{{Ailment|Noxious Poison}} (MH Rise)"
+],
+"Conga": [
+"Conga",
+"{{Ailment|Soiled}}"
+],
+"Congalala": [
+"Congalala",
+"{{Ailment|Fireblight}} (4th Gen)<br>{{Ailment|Sleep}}<br>{{Ailment|Soiled}}<br>{{Ailment|Poison}}<br>{{Ailment|Paralysis}}<br>{{Ailment|Blastblight}} (4th Gen Onward)<br>(Specific Food Eaten)"
+],
+"Copper Blangonga": [
+"Copper Blangonga",
+"{{Status|Stun}}"
+],
+"Crimson Fatalis": [
+"Crimson Fatalis",
+"{{Ailment|Blastblight}} (4th Gen)<br>{{Ailment|Fireblight}} (4th Gen)"
+],
+"Crimson Qurupeco": [
+"Crimson Qurupeco",
+"{{Ailment|Thunderblight}}<br>{{Ailment|Stun}}<br>{{Ailment|Sleep}} (MH3U G-rank)"
+],
+"Daimyo Hermitaur": [
+"Daimyo Hermitaur",
+"{{Ailment|Waterblight}} (4th Gen Onwards)<br>{{Ailment|Poison}} (Online Gen)"
+],
+"Delex": [
+"Delex",
+"{{Ailment|Waterblight}}"
+],
+"Deviljho": [
+"Deviljho",
+"{{Status|Defense Down}}<br>{{Status|Dragonblight}}<br>{{Status|Fireblight}} {{Small|(On lava terrains)}}<br>{{Status|Iceblight}} {{Small|(On icy terrains)}}<br>{{Status|Waterblight}} {{Small|(On water terrains)}}<br>{{Ailment|Effluvium}} {{Small|(On effluvium gas terrains)}}"
+],
+"Diablos": [
+"Diablos",
+"None"
+],
+"Dire Miralis": [
+"Dire Miralis",
+"{{Status|Fireblight}}"
+],
+"Duramboros": [
+"Duramboros",
+"{{Ailment|Stun}}"
+],
+"Emerald Congalala": [
+"Emerald Congalala",
+"{{Ailment|Fireblight}} (4th Gen)<br>{{Ailment|Sleep}}<br>{{Ailment|Soiled}}<br>{{Ailment|Poison}}<br>{{Ailment|Paralysis}}<br>{{Ailment|Blastblight}} (4th Gen)<br>(Specific Food Eaten)"
+],
+"Epioth": [
+"Epioth",
+"N/A"
+],
+"Fatalis": [
+"Fatalis",
+"{{Ailment|Fireblight}} {{GameLink|Gen4+}}<br/>{{Ailment|Dragonblight}} {{GameLink|Gen4}}<br/>{{Ailment|Bleeding}} {{GameLink|MHST}}<br/>{{Ailment|Blastblight}} {{GameLink|MHST}}"
+],
+"Felyne": [
+"Felyne",
+"None"
+],
+"Gargwa": [
+"Gargwa",
+"None"
+],
+"Gendrome": [
+"Gendrome",
+"{{Ailment|Paralysis}}<br>{{Ailment|Stun}} (HC)"
+],
+"Genprey": [
+"Genprey",
+"{{Ailment|Paralysis}}"
+],
+"Giadrome": [
+"Giadrome",
+"{{Ailment|Snowman}}<br>{{Ailment|Iceblight}} (4th Gen)"
+],
+"Giaprey": [
+"Giaprey",
+"{{Ailment|Snowman}}<br>{{Ailment|Iceblight}} (MHGen)"
+],
+"Giggi": [
+"Giggi",
+"{{Ailment|Life Drain}}<br>{{Ailment|Poison}}"
+],
+"Gigginox": [
+"Gigginox",
+"{{Ailment|Poison}}<br>{{Ailment|Noxious Poison}}"
+],
+"Glacial Agnaktor": [
+"Glacial Agnaktor",
+"{{Status|Iceblight}}<br>{{Status|Waterblight}}"
+],
+"Gobul": [
+"Gobul",
+"{{Ailment|Paralysis}}<br/>{{Ailment|Stun}}<br/>{{Ailment|Waterblight}} (When underwater)"
+],
+"Gold Rathian": [
+"Gold Rathian",
+"{{Ailment|Fireblight}} (3rd Gen onwards)<br>{{Ailment|Poison}}<br>{{Ailment|Noxious Poison}} ([[Fifth Generation|5th Gen]])"
+],
+"Goldbeard Ceadeus": [
+"Goldbeard Ceadeus",
+"{{Ailment|Waterblight}}"
+],
+"Gravios": [
+"Gravios",
+"{{Ailment|Fireblight}} (4th Gen Onward)<br />{{Ailment|Sleep}}<br />{{Ailment|Poison}} (6th Gen)"
+],
+"Great Baggi": [
+"Great Baggi",
+"{{Ailment|Sleep}}"
+],
+"Great Jaggi": [
+"Great Jaggi",
+"None"
+],
+"Great Thunderbug": [
+"Great Thunderbug",
+"{{Status|Paralysis}}"
+],
+"Great Wroggi": [
+"Great Wroggi",
+"{{Ailment|Poison}}"
+],
+"Green Nargacuga": [
+"Green Nargacuga",
+"{{Ailment|Stun}}"
+],
+"Green Plesioth": [
+"Green Plesioth",
+"{{Status|Sleep}}<br />{{Status|Waterblight}} (MH3U)"
+],
+"Gypceros": [
+"Gypceros",
+"{{Ailment|Poison}}<br>{{Ailment|Noxious Poison}} (MHFU only)<br>{{Ailment|Stun}}"
+],
+"Hallowed Jhen Mohran": [
+"Hallowed Jhen Mohran",
+"None"
+],
+"Hermitaur": [
+"Hermitaur",
+"None"
+],
+"Hornetaur": [
+"Hornetaur",
+"None"
+],
+"Hypnocatrice": [
+"Hypnocatrice",
+"{{Status|Sleep}}"
+],
+"Iodrome": [
+"Iodrome",
+"{{Status|Poison}}"
+],
+"Ioprey": [
+"Ioprey",
+"{{Status|Poison}}"
+],
+"Ivory Lagiacrus": [
+"Ivory Lagiacrus",
+"{{Ailment|Thunderblight}}<br/>{{Ailment|Waterblight}}"
+],
+"Jade Barroth": [
+"Jade Barroth",
+"{{Status|Snowman}}<br>{{Status|Iceblight}}"
+],
+"Jaggi": [
+"Jaggi",
+"None"
+],
+"Jaggia": [
+"Jaggia",
+"None"
+],
+"Jhen Mohran": [
+"Jhen Mohran",
+"None"
+],
+"Kelbi": [
+"Kelbi",
+"None"
+],
+"Khezu": [
+"Khezu",
+"{{Ailment|Thunderblight}} {{GameLink|Gen4+}}<br>{{Ailment|Paralysis}}<br>{{Ailment|Stun}}"
+],
+"King Shakalaka": [
+"King Shakalaka",
+"{{Ailment|Sleep}}"
+],
+"Kirin": [
+"Kirin",
+"{{Status|Thunderblight}}<br>{{Status|Paralysis}}"
+],
+"Kushala Daora": [
+"Kushala Daora",
+"{{Status|Snowman}} {{Small|(Terrain-Dependent)}}<br>{{Status|Iceblight}} {{Small|(Terrain-Dependent)}}<br>{{Status|Fireblight}} {{Small|(MHW, Terrain-Dependent)}}<br>{{Status|Dragonblight}} ({{GameLink|MHGen|f}} and {{GameLink|MHRise|f}})<br>{{Status|Defense Down}} {{Small|(MHF HC)}}"
+],
+"Lagiacrus": [
+"Lagiacrus",
+"{{Status|Thunderblight}}<br />{{Status|Waterblight}} (When underwater)"
+],
+"Lagombi": [
+"Lagombi",
+"{{Status|Iceblight}}<br>{{Status|Snowman}}"
+],
+"Lao-Shan Lung": [
+"Lao-Shan Lung",
+"{{Ailment|Dragonblight}} {{GameLink|MHF-Z}}"
+],
+"Lavasioth": [
+"Lavasioth",
+"{{Ailment|Fireblight}} (MHGen)"
+],
+"Lucent Nargacuga": [
+"Lucent Nargacuga",
+"{{Ailment|Poison}}<br>{{Ailment|Stun}} {{GameLink|Gen5}}<br>{{Ailment|Noxious Poison}} {{GameLink|MHXR}}"
+],
+"Ludroth": [
+"Ludroth",
+"{{Ailment|Waterblight}}"
+],
+"Lunastra": [
+"Lunastra",
+"{{Status|Fireblight}} {{GameLink|MHW}}"
+],
+"Melynx": [
+"Melynx",
+"None"
+],
+"Monoblos": [
+"Monoblos",
+"N/A"
+],
+"Mosswine": [
+"Mosswine",
+"None"
+],
+"Nargacuga": [
+"Nargacuga",
+"{{Status|Bleeding}} {{GameLink|MHWI}}<br>{{Status|Poison}} {{GameLink|Frontier}}"
+],
+"Nibelsnarf": [
+"Nibelsnarf",
+"{{Status|Waterblight}}"
+],
+"Pink Rathian": [
+"Pink Rathian",
+"{{Ailment|Fireblight}} (3rd Gen onwards)<br />{{Ailment|Poison}}<br />{{Ailment|Noxious Poison}} (MHWI)"
+],
+"Plesioth": [
+"Plesioth",
+"{{Status|Waterblight}} {{GameLink|Gen3+}}<br>{{Status|Sleep}}"
+],
+"Plum D.Hermitaur": [
+"Plum Daimyo Hermitaur",
+"{{Ailment|Waterblight}} (4th Gen)"
+],
+"Popo": [
+"Popo",
+"None"
+],
+"Purple Gypceros": [
+"Purple Gypceros",
+"{{Ailment|Poison}}<br>{{Ailment|Noxious Poison}}<br>{{Ailment|Stun}}"
+],
+"Purple Ludroth": [
+"Purple Ludroth",
+"{{Ailment|Poison}}<br/>{{Ailment|Noxious Poison}}"
+],
+"Qurupeco": [
+"Qurupeco",
+"{{Ailment|Fireblight}}<br>{{Ailment|Defense Down}}<br>{{Ailment|Sleep }} (G rank)"
+],
+"Rajang": [
+"Rajang",
+"{{Ailment|Thunderblight}}"
+],
+"Rathalos": [
+"Rathalos",
+"{{Status|Fireblight}} {{GameLink|Gen3+}}<br>{{Status|Stun}}<br>{{Status|Poison}}"
+],
+"Rathian": [
+"Rathian",
+"{{Ailment|Fireblight}} {{GameLink|Gen3+}}<br>{{Ailment|Poison}}"
+],
+"Red Khezu": [
+"Red Khezu",
+"{{Status|Thunderblight}} (4th Gen)<br />{{Status|Paralysis}}"
+],
+"Remobra": [
+"Remobra",
+"{{Ailment|Poison}}"
+],
+"Rhenoplos": [
+"Rhenoplos",
+"None"
+],
+"Royal Ludroth": [
+"Royal Ludroth",
+"{{Ailment|Waterblight}}"
+],
+"Rust Duramboros": [
+"Rust Duramboros",
+"{{Ailment|Muddy}}"
+],
+"Rusted Kushala Daora": [
+"Rusted Kushala Daora",
+"{{Status|Iceblight}}<br>{{Status|Defense Down}} {{Small|(MHF-GG HC only)}}<br>{{Status|Rust}} {{GameLink|MHO}}"
+],
+"Sand Barioth": [
+"Sand Barioth",
+"None"
+],
+"Savage Deviljho": [
+"Savage Deviljho",
+"{{Status|Defense Down}}<br>{{Status|Dragonblight}}<br>{{Status|Fireblight}} {{Small|(On lava terrains)}}<br>{{Status|Iceblight}} {{Small|(On icy terrains)}}<br>{{Status|Waterblight}} {{Small|(On water terrains)}}"
+],
+"Scarred Yian Garuga": [
+"Scarred Yian Garuga",
+"{{Status|Fireblight}} {{GameLink|MHWI}}<br>{{Status|Poison}}"
+],
+"Shakalaka": [
+"Shakalaka",
+"{{Ailment|Sleep}}<br>{{Ailment|Poison}}"
+],
+"Shen Gaoren": [
+"Shen Gaoren",
+"None"
+],
+"Shogun Ceanataur": [
+"Shogun Ceanataur",
+"{{Status|Waterblight}} (4th Gen Onward)<br>{{Status|Bleeding}} (4th Gen Onward)<br>{{Status|Poison}} (Frontier HC Version)<br>[[File:Status_Effect-Stabbed_MHOL_Icon.png|18x18px]][[Ailment|Stabbed]] (Online Abnormal version)"
+],
+"Silver Rathalos": [
+"Silver Rathalos",
+"{{Ailment|Fireblight}} (3rd Gen onwards)<br>{{Ailment|Stun}}<br>{{Ailment|Poison}}"
+],
+"Slagtoth": [
+"Slagtoth",
+"None"
+],
+"Steel Uragaan": [
+"Steel Uragaan",
+"{{Ailment|Soiled}}<br>{{Ailment|Fireblight}}<br>{{Ailment|Paralysis}} (MHXR)"
+],
+"Stygian Zinogre": [
+"Stygian Zinogre",
+"{{Ailment|Dragonblight}}<br>[[File:Status Effect Dracophage Errosion FrontierGen Icon.png|18x18px]] [[Status Effects|Dracophage Erosion]] (MHF-G10)<br>{{Ailment|Paralysis}} (MHXR)"
+],
+"Teostra": [
+"Teostra",
+"{{Status|Fireblight}} {{GameLink|Gen4+}}<br>{{Status|Blastblight|Mode=Icon}}/{{Status|Blastblight|Game=MHW}} {{GameLink|Gen4+}}<br>{{Status|Stun}} {{GameLink|Gen4}}"
+],
+"Terra S.Ceanataur": [
+"Terra Shogun Ceanataur",
+"None"
+],
+"Tigrex": [
+"Tigrex",
+"{{Ailment|Snowman}} {{Small|(On snowy terrains)}}<br>{{Ailment|Fireblight}}<br>{{Ailment|Waterblight}}<br>{{Ailment|Iceblight}}<br>{{Ailment|Effluvium}} {{Small|(On effluvium gas terrains)}}"
+],
+"Ukanlos": [
+"Ukanlos",
+"{{Status|Iceblight}} (3rd Gen onwards)<br />{{Status|Snowman}}"
+],
+"Uragaan": [
+"Uragaan",
+"{{Ailment|Fireblight}}<br>{{Ailment|Sleep}}"
+],
+"Uroktor": [
+"Uroktor",
+"{{Ailment|Fireblight}}"
+],
+"Velocidrome": [
+"Velocidrome",
+"{{Ailment|Drunken}} {{GameLink|MHF-G}}<br>{{Ailment|Soiled}} {{GameLink|MHF-G}}<br>{{Ailment|Defense Down}} {{GameLink|MHF-G}}<br>[[File:ItemIcon038a.png|20px]] <small>Farcaster Breath</small> {{GameLink|MHF-G}}"
+],
+"Velociprey": [
+"Velociprey",
+"None"
+],
+"Vespoid": [
+"Vespoid",
+"{{Ailment|Paralysis}}"
+],
+"Vespoid Queen": [
+"Vespoid Queen",
+"{{Ailment|Defense Down}}<br>{{Ailment|Paralysis}}"
+],
+"Volvidon": [
+"Volvidon",
+"{{Ailment|Paralysis}}<br>{{Ailment|Soiled}}"
+],
+"White Fatalis": [
+"White Fatalis",
+"{{Status|Thunderblight}}<br>{{Status|Dragonblight}} {{GameLink|Gen4}}"
+],
+"White Monoblos": [
+"White Monoblos",
+"None"
+],
+"Wroggi": [
+"Wroggi",
+"{{Ailment|Poison}}"
+],
+"Yama Tsukami": [
+"Yama Tsukami",
+"{{Ailment|Paralysis}} (via [[Great Thunderbug]])"
+],
+"Yian Garuga": [
+"Yian Garuga",
+"{{Ailment|Fireblight}} {{GameLink|Gen4+}}<br>{{Ailment|Poison}}"
+],
+"Yian Kut-Ku": [
+"Yian Kut-Ku",
+"{{Status|Fireblight}}"
+],
+"Zinogre": [
+"Zinogre",
+"{{Status|Thunderblight}}<br>{{Status|Paralysis}} {{Small|([[Frenzy Virus#The Apex State|Apex]])}}"
+]
+}
+}
