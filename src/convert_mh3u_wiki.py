@@ -362,6 +362,23 @@ for m in data['monsters']:
         m['str'] = ST[m['n']]
     if m['n'] in STN:
         m['stn'] = STN[m['n']]
+# poison damage is a TOTAL (all ticks together). The MH3G@Wiki monster pages leave it blank ("-/秒") for most
+# monsters, so it is filled from mh3g.trigwiki.jp (状態異常耐性 tables, "150ダメージ"), and for Lagiacrus and Gobul
+# from MH3@Wiki (w.atwiki.jp/mh3wii, same thresholds as MH3U). Zinogre's "5/秒" on MH3G@Wiki is replaced by trigwiki's 200.
+POISON_DMG = {'Agnaktor': 150, 'Arzuros': 150, 'Baleful Gigginox': 225, 'Barioth': 150, 'Barroth': 200,
+    'Black Diablos': 250, 'Crimson Qurupeco': 150, 'Deviljho': 450, 'Diablos': 250, 'Duramboros': 400,
+    'Gigginox': 75, 'Glacial Agnaktor': 150, 'Great Baggi': 75, 'Great Jaggi': 75, 'Great Wroggi': 100,
+    'Green Nargacuga': 150, 'Jade Barroth': 200, 'Lagombi': 150, 'Nargacuga': 150, 'Nibelsnarf': 150,
+    'Purple Ludroth': 100, 'Qurupeco': 150, 'Rathalos': 150, 'Rathian': 150, 'Royal Ludroth': 150,
+    'Rust Duramboros': 400, 'Sand Barioth': 150, 'Steel Uragaan': 300, 'Uragaan': 300, 'Volvidon': 150,
+    'Zinogre': 200, 'Lagiacrus': 150, 'Gobul': 150,
+    'Stygian Zinogre': None}   # MH3G@Wiki "5/秒" is per second, not a total, and no source gives the total
+POISON_TIME = {'Lagiacrus': 60, 'Gobul': 60, 'Rathalos': 60}   # MH3@Wiki "効果継続時間"
+for m in data['monsters']:
+    p = (m.get('stn') or {}).get('Poison')
+    if isinstance(p, list):
+        if m['n'] in POISON_DMG: p[5] = POISON_DMG[m['n']]
+        if m['n'] in POISON_TIME and p[4] is None: p[4] = POISON_TIME[m['n']]
 print('status ratings for', sum(1 for m in data['monsters'] if m.get('str')), 'monsters')
 open(DATA, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 print('%d monsters (%d large), %d with hitzone states, %d with crowns, %d with images; no icon: %s' % (

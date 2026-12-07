@@ -1794,9 +1794,9 @@ const pDef=a=>a.def?a.def[0]:0,pMax=a=>a.dmax!=null?a.dmax:a.def?a.def[a.def.len
 /* which half to show: the one picked on that set, else the hunter type filter, else Blademaster */
 function asSide(s){if(s.both)return 'B';const p=S.aset.side[s.k];const want=p||(S.aset.hc==='Gunner'?'G':'B');return want==='G'&&s.hasG?'G':s.hasB?'B':'G';}
 function asPieces(s,side){return (side==='G'&&s.g?s.g:s.b).slice();}
-function asTotals(P){const t={def:0,max:0,res:[0,0,0,0,0],sl:0,sk:{},mats:new Map(),z:0,n:0};
+function asTotals(P){const t={def:0,max:0,res:[0,0,0,0,0],sl:0,slx:0,sk:{},mats:new Map(),z:0,n:0};
   const torso=P[1]>=0?armor[P[1]]:null;
-  P.forEach(j=>{if(j<0)return;const a=armor[j];t.n++;t.def+=pDef(a);t.max+=pMax(a);t.sl+=pSlots(a);(a.res||[]).forEach((v,x)=>t.res[x]+=v||0);t.z+=a.p||0;
+  P.forEach(j=>{if(j<0)return;const a=armor[j];t.n++;t.def+=pDef(a);t.max+=pMax(a);t.sl+=pSlots(a);t.slx+=maxSlots(a);(a.res||[]).forEach((v,x)=>t.res[x]+=v||0);t.z+=a.p||0;
     (a.f||[]).forEach(([i,q])=>{if(i>=0)t.mats.set(i,(t.mats.get(i)||0)+q);});
     (a.sk||[]).forEach(([n,q])=>{if(n===TORSO){if(torso)(torso.sk||[]).forEach(([tn,tq])=>{t.sk[tn]=(t.sk[tn]||0)+(parseInt(tq,10)||0);});}else t.sk[n]=(t.sk[n]||0)+(parseInt(q,10)||0);});});
   return t;}
@@ -1858,7 +1858,7 @@ function asDetail(s){const side=asSide(s),P=asPieces(s,side),t=asTotals(P);const
         <div class="row small"><span class="muted">Everything to reach Lv${maxLv(a)}</span></div><div class="chips">${matChips(asUpMats([j]))}</div></details>`:''}
       <div class="box"><h3>Equipment info</h3>
         <div class="askv"><span>Defense</span><b>${pDef(a)}${pMax(a)>pDef(a)?` <small class="muted">→ ${pMax(a)}</small>`:''}</b></div>
-        <div class="askv"><span>Slots</span><b>${'◯'.repeat(pSlots(a))||'—'}</b></div>
+        <div class="askv"><span>Slots</span><b>${'◯'.repeat(pSlots(a))||'—'}${maxSlots(a)>pSlots(a)?` <small class="muted">→ ${'◯'.repeat(maxSlots(a))} from Lv${a.sl.indexOf(maxSlots(a))+1}</small>`:''}</b></div>
         ${resRows(a.res||[])}
         <div class="asskl">${skillList(a.sk)}</div></div>
       <div class="row" style="flex-wrap:wrap"><button type="button" class="btn sm" data-act="open-a" data-i="${j}">Piece page</button><button type="button" class="btn sm" data-act="asone" data-i="${j}">Put this piece in ${esc(set.name)}</button></div>
@@ -1869,7 +1869,7 @@ function asDetail(s){const side=asSide(s),P=asPieces(s,side),t=asTotals(P);const
       <div class="asicons">${P.map((x,k)=>x>=0?`<button type="button" class="astile${k===p?' on':''}" data-act="apick" data-k="${s.k}" data-v="${side}" data-p="${k}" title="${esc(armor[x].n)}">${gearIcon('a',x,'asi')}</button>`:'<span class="astile none"></span>').join('')}</div>
       <div class="box"><h3>Status</h3>
         <div class="askv"><span>Defense</span><b>${t.def}${t.max>t.def?` <small class="muted">→ ${t.max}</small>`:''}</b></div>
-        <div class="askv"><span>Slots</span><b>${t.sl}</b></div>
+        <div class="askv"><span>Slots</span><b>${t.sl}${t.slx>t.sl?` <small class="muted">→ ${t.slx} upgraded</small>`:''}</b></div>
         ${resRows(t.res)}
         ${t.max>t.def?`<div class="small muted">→ fully upgraded ${GAME.armorLevels?'(highest level)':'with Armor Spheres'}</div>`:''}</div>
       <div class="box"><h3>Skills</h3>${skRows?`<ul class="asskills">${skRows}</ul>`:'<span class="muted small">No skills</span>'}<div class="small muted">Without decorations${CHARMS_ON?' or talisman':''}; highlighted skills turn on with this set alone.</div></div>
@@ -2516,9 +2516,9 @@ function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];const HZ=m.hzs?(m.
       if(v==='immune'||st===-1)return `<tr>${head}<td colspan="6" class="muted">No effect</td></tr>`;
       if(!Array.isArray(v))return `<tr>${head}<td colspan="6" class="muted">Numbers not known</td></tr>`;
       const d=x=>x==null?'<span class="muted">—</span>':x;
-      return `<tr>${head}<td class="n">${d(v[0])}</td><td class="n">${v[1]!=null?'+'+v[1]:d(null)}</td><td class="n">${d(v[2])}</td><td class="n">${k==='Exhaust'||k==='Slime'?'<span class="muted">—</span>':v[4]!=null?v[4]+'s':d(null)}</td><td>${v[3]?`${v[3][0]} every ${v[3][1]}s`:k==='Slime'?'never':d(null)}</td><td>${v[5]!=null?(k==='Slime'?fmt(v[5])+' per blast':v[5]+' per second'):k==='Exhaust'?'stamina −200':d(null)}</td></tr>`;}).join('');
+      return `<tr>${head}<td class="n">${d(v[0])}</td><td class="n">${v[1]!=null?'+'+v[1]:d(null)}</td><td class="n">${d(v[2])}</td><td class="n">${k==='Exhaust'||k==='Slime'?'<span class="muted">—</span>':v[4]!=null?v[4]+'s':d(null)}</td><td>${v[3]?`${v[3][0]} every ${v[3][1]}s`:k==='Slime'?'never':d(null)}</td><td>${v[5]!=null?(k==='Slime'?fmt(v[5])+' per blast':fmt(v[5])+' in total'+(v[4]?` <span class="muted">(over ${v[4]}s)</span>`:'')):k==='Exhaust'?'stamina −200':d(null)}</td></tr>`;}).join('');
     P.push(`<div class="box"><h3>Status</h3><div class="tscroll"><table class="grid"><thead><tr><th>Status</th><th>Works</th><th class="n">First time</th><th class="n">Each time after</th><th class="n">Max</th><th class="n">Lasts</th><th>Build-up wears off</th><th>Damage</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="small muted">The status needed starts at "First time" and goes up by "Each time after" every time the monster is affected, up to "Max"; quests can multiply these. "—" means the number is not known. Numbers from the <a href="https://w.atwiki.jp/mh3g/pages/20.html" target="_blank" rel="noopener">MH3G@Wiki</a>, stars from <a href="https://mhkita.com/mh3u/monster/big" target="_blank" rel="noopener">mhkita.com</a>.</div></div>`);}
+      <div class="small muted">The status needed starts at "First time" and goes up by "Each time after" every time the monster is affected, up to "Max"; quests can multiply these. "—" means the number is not known. Poison damage is the total the monster takes while poisoned. Numbers from the <a href="https://w.atwiki.jp/mh3g/pages/20.html" target="_blank" rel="noopener">MH3G@Wiki</a> (poison damage from <a href="https://mh3g.trigwiki.jp/" target="_blank" rel="noopener">trigwiki</a> and <a href="https://w.atwiki.jp/mh3wii/" target="_blank" rel="noopener">MH3@Wiki</a>), stars from <a href="https://mhkita.com/mh3u/monster/big" target="_blank" rel="noopener">mhkita.com</a>.</div></div>`);}
   else if(m.str)P.push(`<div class="box"><h3>Status</h3><div class="mwcells mstcells">${Object.entries(m.str).map(([n,v])=>`<span class="mwcell">${gi(n)}<span>${esc(n)}</span>${starHTML(v)}</span>`).join('')}</div>
       <div class="small muted">How well each status works on this monster: ★★★ works very well, ★ works poorly. Ratings from <a href="https://mhkita.com/mh3u/monster/big" target="_blank" rel="noopener">mhkita.com</a>; the exact numbers (how much it takes, how long it lasts) are not known for ${esc(GAME.short)}.</div></div>`);
   else if(HZ&&HZ.length)P.push(`<div class="box"><h3>Status</h3><p class="small muted" style="margin:0">No status data yet for ${esc(GAME.short)} monsters (how much poison, paralysis, sleep, slime, KO or exhaust it takes, and how long it lasts). None of the sources this site uses has these numbers for this game.</p></div>`);
@@ -2554,7 +2554,11 @@ const DROP_HOW={Tentacle:['Whisker carve (while it hides)','Carve the whiskers t
   'Mining Back':['Mine its back (pickaxe)','While sailing, mine the spots on its back with a pickaxe: four spots in random places.'],
   'Mining Tail':['Mine the tail (pickaxe)','After the first break of the tail shell, mine the tail with a pickaxe when it is stuck in the ground after its big jump; once.'],
   'Mining Body':['Mine its body (pickaxe)','Use a pickaxe on its body when it is tripped; again every time it falls.'],
-  'Bug-Catching Back':['Bug net on its back','Use a bug net on its back when it is tripped; again every time it falls.']};
+  'Bug-Catching Back':['Bug net on its back','Use a bug net on its back when it is tripped; again every time it falls.'],
+  'Large Body carve':['Large male Kelbi carve','Carve one of the bigger male Kelbi, the ones with large horns, after knocking it down; only these can give a Blue Kelbi Horn.'],
+  ...Object.fromEntries(['Blue','Green','Orange','Gold','Gray'].map(c=>[c+' Shiny drop',[c+' Altaroth drop',`Slay an Altaroth whose abdomen is ${c.toLowerCase()}; each colour of Altaroth drops different items.`]])),
+  ...Object.fromEntries([['D.Island/F.Forest','Deserted Island and Flooded Forest'],['S.Plains','Sandy Plains'],['Tundra/M.Peaks','Tundra and Misty Peaks'],['Volcano','Volcano']].map(([k,l])=>[k+' Body carve',[`Body carve (${l})`,`Bnahabra look different in each area and give different carves: these come from the ones in the ${l}.`]])),
+  ...Object.fromEntries(['Arowana','Catfish','Jellyfish','Molid','Pereiform','Sharq'].map(k=>[k+' Body carve',[`${k}-type fish carve`,`Carves from ${k.toLowerCase()}-type fish, which you can slay underwater and carve.`]]))};
 const dropName=src=>(DROP_HOW[src]||[src])[0],dropTip=src=>(DROP_HOW[src]||[])[1]||'';
 function dropOrder(L){const cap=L.filter(([s])=>/^capture/i.test(s));if(!cap.length)return L;const rest=L.filter(([s])=>!/^capture/i.test(s));
   let k=-1;rest.forEach(([s],x)=>{if(/carve/i.test(s))k=x;});if(k<0)return L;return [...rest.slice(0,k+1),...cap,...rest.slice(k+1)];}

@@ -299,6 +299,8 @@ ARMOR_FIX = {
     'Barroth Vambraces Z': {'res': [-4, 2, -2, 3, 0]}, 'Gigginox Vambraces Z': {'res': [0, -6, 4, 2, -1]},
     'Gigginox Guards Z': {'res': [1, -5, 5, 3, 0]}, 'Rath Heart Greaves Z': {'res': [4, 0, -2, 0, -5]},
     'Diablos Leggings U': {'dmax': 63}, 'Artian Leggings X': {'def': 46}, "Hunter's Helm S": {'def': 24},
+    # decoration slots where the MH3G@Wiki series pages and Fandom agree against the source
+    'Arzuros Helm S': {'sl': 0}, 'Qurupeco Cap X': {'sl': 0}, 'Qurupeco Helm Z': {'sl': 1},
 }
 for a in armor:
     if a['n'] == 'Golden Luneoil':   # typo in the source
@@ -313,6 +315,8 @@ for a in armor:
             a['sk'] = [[t, v.get(t, p)] for t, p in a['sk']]
         elif k == 'def':
             a['def'] = [v]
+        elif k == 'sl':
+            a['sl'] = [v] * len(a['sl'])
         else:
             a[k] = v
 data = {'items': items, 'weapons': weapons, 'armor': armor, 'decos': decos, 'skills': skills,
